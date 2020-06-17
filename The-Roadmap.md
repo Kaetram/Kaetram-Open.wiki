@@ -1,5 +1,3 @@
-## The Roadmap
-
 Our roadmap is an outline of the work we plan to accomplish. The aim of it is to help developers prioritize tasks and share intentions with the community.
 
 ### Pre-MVP Phase
