@@ -47,6 +47,7 @@ Features:
 - add minigames (PvP, Capture the Flag, Hold the Base)
 - add player trading abilities
 - add friends list
+- multi-language support
 
 Functional improvements
 
