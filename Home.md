@@ -1,1 +1,1 @@
-Welcome to the Kaetram-Open wiki!
+Welcome to Kaetram development wiki!
