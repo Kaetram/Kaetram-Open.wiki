@@ -1,7 +1,1 @@
-Kaetram uses [Tiled](https://www.mapeditor.org) map editor to easily create the
-environments you see in the demo. We provide an empty map template with all the
-empty object layers, tilesets, and tile properties (collisions, z-index,
-animations, objects, and cursors). This file is located in the `packages/tools`
-folder. Simply copy it over and start drawing out your personalized world. Note
-that due to the nature of the tilesets, there is no support for terrains.
-However, should artists begin contributing in the future, this may change.
+Kaetram uses [Tiled](https://www.mapeditor.org) map editor for easily managing large tile-maps. We support a large amount of the features of Tiled editor. These include rotations, polygon tools, and animations. The program works by layering chunks of a tile-sheet onto a canvas, these chunks (represented by their pixel dimensions, e.g. 16x16, 32x32, etc) are placed one by one to produce an image.
