@@ -42,12 +42,12 @@ The tilemap contains a series of layers. These are divided into two types, objec
 There are a couple special tile layers which we will discuss. These include the 'blocking,' 'entities,' and 'plateau' layers:
 
 - Blocking: The blocking layer is an additional collision layer used in situations where you do not want to set the tile property of a tile to be colliding all the time, but there are times when you want it to be colliding. An example includes the cliff edges, though you want players to walk on them in most cases, you do not want them to be walkable when in a cave and the cliff is supposed to act as a wall.
-- Entities: Tiles placed on the entity layer must be from the `Entities` tilesheet. The string value of the first property of the tile placed in the layer corresponds to the key of the mob/item/npc that we want to spawn.
-- Plateau: These special tiles are used to delimit mob roaming and attacking conditions. A mob that spawns on a plateau (default 0) can only roam within that plateau. A mob or a player that is on a plateau level lower than its itended target will not be able to use ranged attacks. This is used to prevent players from safespotting mobs.
+- Entities: Tiles placed on the entity layer must be from the `Entities` tilesheet. The string value of the first property of the tile placed in the layer corresponds to the key of the mob/item/NPC that we want to spawn.
+- Plateau: These special tiles are used to delimit mob roaming and attacking conditions. A mob that spawns on a plateau (default 0) can only roam within that plateau. A mob or a player that is on a plateau level lower than its intended target will not be able to use ranged attacks. This is used to prevent players from safe-spotting mobs.
 
 The remaining tile layers are normally rendered and the respective tile properties are stored into the exported map file upon processing.
 
-> IMPORTANT: When layering tiles, make sure you are not unncessarily drawing obstructed tiles. For example, if you place a static object such as a rock on top of grass, it is good practice to delete the invisiblegrass tiles behind the rock. When placing cliffs, houses, or any large objects, ensure that you are not drawing hidden tiles unnecessarily. Canvas2D renders each tile individually, deleting obstructed tiles will reduce the amount of tiles that need to be rendered, thus improving performance.
+> IMPORTANT: When layering tiles, make sure you are not unnecessarily drawing obstructed tiles. For example, if you place a static object such as a rock on top of grass, it is good practice to delete the invisible grass tiles behind the rock. When placing cliffs, houses, or any large objects, ensure that you are not drawing hidden tiles unnecessarily. Canvas2D renders each tile individually, deleting obstructed tiles will reduce the amount of tiles that need to be rendered, thus improving performance. In this example, the tiles behind the house are removed:
 
 > ![Unnecessary Tiles](https://i.imgur.com/Iy3aQUZ.png) ![Unnecessary Tiles](https://i.imgur.com/ITXkhUQ.png)
 
@@ -75,16 +75,16 @@ In this example, the rectangular object maps to the another rectangular object (
 - PVP - Used to denote an area in which if the player enters they will be able to attack other players.
 
 - Chests - Chest areas are used for killing tasks. A chest area will look for all the mobs in the area, when a player kills all the mobs a chest will spawn. The properties for these objects are as follows:
-    - `items` - A list of item keys that the chest will drop (separated by commma, picked randomly).
+    - `items` - A list of item keys that the chest will drop (separated by comma, picked randomly).
     - `spawnX` - The X grid coordinate where the chest will spawn.
     - `spawnY` - The Y grid coordinate where the chest will spawn.
-    - `achievmeent` - (Optional) The key to an achievement that we want to reward the player with.
+    - `achievement` - (Optional) The key to an achievement that we want to reward the player with.
 
 &nbsp;
 
 - Chest - Spawns a singular static chest at a coordinate (must be the size of a tile, if bigger then the first coordinate of the first tile will be used). A static chest appears and re-spawns after it has been looted. The properties for chest objects are as follow:
-    - `items` - A list of item keys that the chest will drop (separated by commma, picked randomly).
-    - `achievemeent` - (Optional) The key to an achievement that we want to reward the player with.
+    - `items` - A list of item keys that the chest will drop (separated by comma, picked randomly).
+    - `achievement` - (Optional) The key to an achievement that we want to reward the player with.
 
 &nbsp;
 
@@ -121,4 +121,4 @@ In this example, the rectangular object maps to the another rectangular object (
 - When placing ground, have at least 3 layers for the ground, and start working based off the middle one. This is because certain ground tile have dirt tiles beneath them.
 - Avoid creating unnecessary tile layers, this can lead to a disorganized map file, which becomes much harder to maintain.
 - Use the camera view port to space out areas. The rule of thumb is that for Kaetram the camera (zoomed out to the max) can see about 30 tiles width-wise, and 15 tiles height-wise. This may vary depending on what you use this engine for, or if you modify the size of the tiles.
-- Do not place the same trees right next to one another. Trees are parsed recursively by looking through all the neighbouring tiles, so you must give at least 1 tile distance between same trees. You may place an `oak2` and `oak3` next to one another, but not an `oak2` and `oak2`. 
+- Do not place the same trees right next to one another. Trees are parsed recursively by looking through all the neighboring tiles, so you must give at least 1 tile distance between same trees. You may place an `oak2` and `oak3` next to one another, but not an `oak2` and `oak2`. 
