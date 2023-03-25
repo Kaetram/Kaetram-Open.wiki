@@ -17,6 +17,7 @@ You should be able to see all the tiles available in the tileset. Upon clicking 
 - `c` - (No value needed) Collision tile, this tile will be considered a collision tile and will not be walkable
 - `v` - (No value needed) Represents a 'high' tile, that is, a tile drawn on top of other players and mobs
 - `o` - (No value needed) An interactable collision tile. Players cannot walk on it, but can walk up to it, at which point the server handles the action.
+- `h`/`obs` (No value needed) Obstructing/hidden tiles. These are tiles which, when on the topmost layer, the tiles of the layers below will not be parsed. We use these when we want to eliminate unnecessary tile rendering.
 - `cursor` - Takes a string value correlating to a cursor sprite. Only applies if the tile has the 'o' property. When this property is present, a specified cursor will be shown when the player is hovering over the tile.
 - `tree`/`stump`/`cutstump` - Takes a string value relating to the type of tree. This property is used by the resource system to determine the type of tree, and the stump that it will be replaced with upon being cut. This is part of the dynamic tiling system which changes the static nature of the world map and relays updates to all players.
 - `rock`/`rockbase`/`rockempty` - Same as the tree properties, but used for rocks.
