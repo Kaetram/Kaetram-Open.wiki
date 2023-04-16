@@ -48,7 +48,7 @@ There are a couple special tile layers which we will discuss. These include the 
 
 The remaining tile layers are normally rendered and the respective tile properties are stored into the exported map file upon processing.
 
-> IMPORTANT: When layering tiles, make sure you are not unnecessarily drawing obstructed tiles. For example, if you place a static object such as a rock on top of grass, it is good practice to delete the invisible grass tiles behind the rock. When placing cliffs, houses, or any large objects, ensure that you are not drawing hidden tiles unnecessarily. Canvas2D renders each tile individually, deleting obstructed tiles will reduce the amount of tiles that need to be rendered, thus improving performance. In this example, the tiles behind the house are removed:
+> NOTE: When layering tiles it is generally good practice to not draw full tiles on top of other tiles unnecesarily. Though this will not cause issues (unlike before), for the sake of convention, where possible, and where time restraints aren't an issue, it is still good practice to remove the tiles behind full tiles. The `h` tile property handles these cases automatically and reduces the array of tiles to one if it detects that the tile is the topmost on its index. The following is an example of such:
 
 > ![Unnecessary Tiles](https://i.imgur.com/Iy3aQUZ.png) ![Unnecessary Tiles](https://i.imgur.com/ITXkhUQ.png)
 
