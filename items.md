@@ -1465,7 +1465,6 @@
 - [ ] Raw Mint
 
 </details>
-</details>
 
 <details>
 <summary> 
